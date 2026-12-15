@@ -1,7 +1,6 @@
 using System;
 using System.Runtime.CompilerServices;
 using Unity.VisualScripting;
-using UnityEditor.ShaderGraph.Internal;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
@@ -20,6 +19,7 @@ public class MovimientoJugador : MonoBehaviour
 
     [Header("Reaparicion")]
     [SerializeField] private Transform spawnPoint;
+    [SerializeField] private float limiteCaida = -7f;
     private float duracionAparacion = 0.1F;
 
 
@@ -63,6 +63,7 @@ public class MovimientoJugador : MonoBehaviour
 
     private Vector2 entradaX;
     private bool saltoPendiente;
+    private bool partidaTerminada;
 
     private bool estaTocandoSuelo;
 
@@ -79,6 +80,7 @@ public class MovimientoJugador : MonoBehaviour
         renderizador = GetComponent<SpriteRenderer>();
 
         animador = GetComponent<Animator>();
+        efectoSonido = GetComponent<AudioSource>();
     }
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -100,12 +102,29 @@ public class MovimientoJugador : MonoBehaviour
 
         InicializarHud();
 
-        
+        if (spawnPoint != null)
+        {
+            transform.position = spawnPoint.position;
+        }
+
+
     }
 
     // Update is called once per frame
     void Update()//aqui se lee
     {
+        if (partidaTerminada)
+            return;
+
+        // Si falla un salto, pierde una vida y vuelve al SpawnPoint del nivel.
+        if (fisica.position.y < limiteCaida && vidas > 0)
+        {
+            PerderVida();
+            if (vidas > 0)
+                ReaparecerJugador();
+            return;
+        }
+
         entradaX =accionMover.action.ReadValue<Vector2>();
         SaltoJugador();
         ComprobarFinJuegoTiempo();
@@ -203,6 +222,9 @@ public class MovimientoJugador : MonoBehaviour
 
     private void FixedUpdate()//siempre que se utilice fisica,se hace aqui/aqui se aplica
     {
+        if (partidaTerminada)
+            return;
+
         MoverJugador();
         OrientarSprite();
     }
@@ -226,13 +248,12 @@ public class MovimientoJugador : MonoBehaviour
 
     public void Victoria()
     {
-        puntuacion = vidas * 100 + Mathf.Max(0, tiempoLimiteNivel - tiempoEmpleado);
+        if (partidaTerminada)
+            return;
 
-        saltoPendiente = false;
-        fisica.linearVelocity = Vector2.zero;
-
-        controlDatosJuego.GuardarResultado(true, puntuacion);
-        SceneManager.LoadScene("FinNivel");
+        // Al valor de los objetos se le suma la bonificación por vidas y tiempo.
+        puntuacion += vidas * 100 + Mathf.Max(0, tiempoLimiteNivel - tiempoEmpleado);
+        AbrirResultado(true, puntuacion);
     }
 
     public void ReaparecerJugador()
@@ -246,7 +267,16 @@ public class MovimientoJugador : MonoBehaviour
         }
         fisica.position = (Vector2)spawnPoint.position;
         fisica.linearVelocity = Vector2.zero;
+        saltoPendiente = false;
 
+    }
+
+    public void Rebotar(float fuerza)
+    {
+        // Quitamos la velocidad de caída para que el impulso sea siempre igual.
+        saltoPendiente = false;
+        fisica.linearVelocity = new Vector2(fisica.linearVelocity.x, 0f);
+        fisica.AddForce(Vector2.up * fuerza, ForceMode2D.Impulse);
     }
 
     private void MoverJugador()
@@ -271,28 +301,39 @@ public class MovimientoJugador : MonoBehaviour
 
         if(tiempoEmpleado >= tiempoLimiteNivel)
         {
-            FinJuego();
-            return;
+            AbrirResultado(false, 0, true);
         }
     }
 
-    private void FinJuego()
+    private void AbrirResultado(bool victoria, int puntos, bool tiempoAgotado = false)
     {
-       if(controlDatosJuego == null)
+        if (partidaTerminada)
+            return;
+
+        if (controlDatosJuego == null)
         {
             Debug.LogError("Falta el objecto Datos Juego para poder guardar el resultado de la partida", this);
             return;
-     
         }
 
-        controlDatosJuego.GuardarResultado(false, 0);
-
+        // Guarda un solo resultado si coinciden el cronómetro y una colisión.
+        partidaTerminada = true;
+        saltoPendiente = false;
+        fisica.linearVelocity = Vector2.zero;
+        controlDatosJuego.GuardarResultado(victoria, puntos, tiempoAgotado);
         SceneManager.LoadScene("FinNivel");
     }
 
     public void QuitarVida()
     {
-        if (!vulnerable || vidas <= 0) return;
+        if (partidaTerminada || !vulnerable || vidas <= 0) return;
+        PerderVida();
+    }
+
+    private void PerderVida()
+    {
+        // Caer al vacío resta una vida incluso durante la invulnerabilidad de un golpe anterior.
+        CancelInvoke(nameof(HacerVulnerable));
         vulnerable = false;
         vidas--;
         
@@ -303,14 +344,14 @@ public class MovimientoJugador : MonoBehaviour
             renderizador.color = Color.blue;
         }
         
-        if (vidasSonido != null)
+        if (vidasSonido != null && efectoSonido != null)
         {
             efectoSonido.PlayOneShot(vidasSonido);
         }
 
         if(vidas <= 0)
         {
-            FinJuego();
+            AbrirResultado(false, 0);
             return;
         }
 

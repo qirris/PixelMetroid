@@ -1,42 +1,28 @@
-using UnityEngine;
 using TMPro;
+using UnityEngine;
 
 public class ControlFinNivel : MonoBehaviour
 {
-
     [SerializeField] private TMP_Text mensajeFinal;
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
 
-        if (mensajeFinal == null)
+    private void Start()
+    {
+        // El resultado se guarda en DatosJuego al terminar el nivel.
+        ControlDatosJuego datos = ControlDatosJuego.Instancia;
+        if (datos == null || !datos.TieneResultado)
         {
-            Debug.LogError("Asigna el TextMeshPro a Mensaje Final");
+            mensajeFinal.text = "Resultado final";
             return;
         }
 
+        if (datos.HaGanado)
+        {
+            mensajeFinal.text = "¡Has ganado!\nPuntuación: " + datos.Puntuacion;
+            return;
+        }
 
-
-        ControlDatosJuego datosJuego = ControlDatosJuego.Instancia;
-
-        mensajeFinal.text = datosJuego.HaGanado ? "!Has ganado\n Puntuacion obtenida: " + datosJuego.Puntuacion
-            : "Lo siento,has perdido";
-
-
-
-
-
-
-
-
-
-
-
-    }
-
-    // Update is called once per frame
-    void Update()
-    {
-        
+        mensajeFinal.text = datos.TiempoAgotado
+            ? "Has perdido\nSe acabó el tiempo."
+            : "Has perdido\nTe has quedado sin vidas.";
     }
 }

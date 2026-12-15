@@ -10,6 +10,8 @@ public class ControlDatosJuego : MonoBehaviour
 
     public int Puntuacion => puntuacion;
     public bool HaGanado => haGanado;
+    public bool TieneResultado { get; private set; }
+    public bool TiempoAgotado { get; private set; }
 
     private void Awake()
     {
@@ -27,11 +29,15 @@ public class ControlDatosJuego : MonoBehaviour
     {
         puntuacion = 0;
         haGanado = false;
+        TieneResultado = false;
+        TiempoAgotado = false;
     }
 
-    public void GuardarResultado(bool gano, int puntos)
+    public void GuardarResultado(bool gano, int puntos, bool tiempoAgotado = false)
     {
         haGanado = gano;
         puntuacion = gano ? puntos : 0;
+        TiempoAgotado = tiempoAgotado;
+        TieneResultado = true;
     }
 }

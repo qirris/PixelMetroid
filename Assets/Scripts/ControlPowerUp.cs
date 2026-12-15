@@ -9,19 +9,25 @@ public class ControlPowerUp : MonoBehaviour
     private void OnTriggerEnter2D(Collider2D collision)
     {
         
-        if (!collision.CompareTag("Player")) return;
+        if (!gameObject.activeSelf || !collision.CompareTag("Player")) return;
 
         
         if (collision.gameObject.TryGetComponent(out MovimientoJugador jugador))
         {
-            jugador.IncrementarPuntos(cantidad);
-           
-
             bool esUltimo = GameObject.FindGameObjectsWithTag("PowerUp").Length == 1;
 
-            AudioSource audioJugador = jugador.GetComponent<AudioSource>();
-            if(recogerSonido!=null && audioJugador !=null)
-            audioJugador.PlayOneShot(recogerSonido);
+            // Deja de contar en el HUD aunque Unity lo destruya al terminar el fotograma.
+            gameObject.SetActive(false);
+            jugador.IncrementarPuntos(cantidad);
+
+            // DatosJuego se conserva al pasar a FinNivel, así el último sonido puede terminar de oírse.
+            ControlDatosJuego datosJuego = ControlDatosJuego.Instancia;
+            AudioSource audioRecogida = datosJuego != null ? datosJuego.GetComponent<AudioSource>() : null;
+            if (audioRecogida == null)
+                audioRecogida = jugador.GetComponent<AudioSource>();
+
+            if (recogerSonido != null && audioRecogida != null)
+                audioRecogida.PlayOneShot(recogerSonido);
             Destroy(gameObject);
 
             if (esUltimo)
