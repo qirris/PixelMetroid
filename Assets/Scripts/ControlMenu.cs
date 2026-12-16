@@ -21,12 +21,7 @@ public class ControlMenu : MonoBehaviour
 
     public void Salir()
     {
-#if UNITY_EDITOR
-        // El boton detiene el modo Play cuando probamos el juego en Unity.
-        UnityEditor.EditorApplication.isPlaying = false;
-#else
         Application.Quit();
-#endif
     }
 
 
