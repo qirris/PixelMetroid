@@ -4101,7 +4101,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1161547295}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 6f30a7d11e7ac2541b91d9bd394397a9, type: 3}
   m_Name: 
@@ -4434,7 +4434,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1223356009}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 6f30a7d11e7ac2541b91d9bd394397a9, type: 3}
   m_Name: 
@@ -6217,9 +6217,19 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7407568769976505994, guid: 0dbd2f1289e7be949a69546cbab62781,
         type: 3}
-      propertyPath: enemigo
+      propertyPath: dibujoEnemigo
       value:
-      objectReference: {fileID: 1800000000000000164}
+      objectReference: {fileID: 7473225524298914014}
+    - target: {fileID: 7407568769976505994, guid: 0dbd2f1289e7be949a69546cbab62781,
+        type: 3}
+      propertyPath: colisionEnemigo
+      value:
+      objectReference: {fileID: 7473225524298914013}
+    - target: {fileID: 7407568769976505994, guid: 0dbd2f1289e7be949a69546cbab62781,
+        type: 3}
+      propertyPath: movimientoEnemigo
+      value:
+      objectReference: {fileID: 7473225524298914015}
     - target: {fileID: 7531284802447578681, guid: 0dbd2f1289e7be949a69546cbab62781,
         type: 3}
       propertyPath: m_Size.x
@@ -6378,9 +6388,19 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7407568769976505994, guid: 0dbd2f1289e7be949a69546cbab62781,
         type: 3}
-      propertyPath: enemigo
+      propertyPath: dibujoEnemigo
       value:
-      objectReference: {fileID: 1161547295}
+      objectReference: {fileID: 8315073304183358766}
+    - target: {fileID: 7407568769976505994, guid: 0dbd2f1289e7be949a69546cbab62781,
+        type: 3}
+      propertyPath: colisionEnemigo
+      value:
+      objectReference: {fileID: 8315073304183358765}
+    - target: {fileID: 7407568769976505994, guid: 0dbd2f1289e7be949a69546cbab62781,
+        type: 3}
+      propertyPath: movimientoEnemigo
+      value:
+      objectReference: {fileID: 1161547300}
     - target: {fileID: 7531284802447578681, guid: 0dbd2f1289e7be949a69546cbab62781,
         type: 3}
       propertyPath: m_Size.x
@@ -8074,12 +8094,6 @@ SpriteRenderer:
     type: 3}
   m_PrefabInstance: {fileID: 4009295403502944442}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &1800000000000000164 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 4297395741419936975, guid: f246cc5e054f7ed4ea0da3c18ee2943b,
-    type: 3}
-  m_PrefabInstance: {fileID: 7473225524298914012}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &2230260153720662250
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -8146,6 +8160,16 @@ PrefabInstance:
     - target: {fileID: 4165737509229308025, guid: f422949147b47f44eb61546401174775,
         type: 3}
       propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6318748085763918619, guid: f422949147b47f44eb61546401174775,
+        type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6723540861764352708, guid: f422949147b47f44eb61546401174775,
+        type: 3}
+      propertyPath: m_Enabled
       value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents:
@@ -8158,6 +8182,18 @@ PrefabInstance:
       insertIndex: -1
       addedObject: {fileID: 1223356010}
   m_SourcePrefab: {fileID: 100100000, guid: f422949147b47f44eb61546401174775, type: 3}
+--- !u!70 &2230260153720662251 stripped
+CapsuleCollider2D:
+  m_CorrespondingSourceObject: {fileID: 6723540861764352708, guid: f422949147b47f44eb61546401174775,
+    type: 3}
+  m_PrefabInstance: {fileID: 2230260153720662250}
+  m_PrefabAsset: {fileID: 0}
+--- !u!212 &2230260153720662252 stripped
+SpriteRenderer:
+  m_CorrespondingSourceObject: {fileID: 6318748085763918619, guid: f422949147b47f44eb61546401174775,
+    type: 3}
+  m_PrefabInstance: {fileID: 2230260153720662250}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &2835075125392986973
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -8510,9 +8546,19 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7407568769976505994, guid: 0dbd2f1289e7be949a69546cbab62781,
         type: 3}
-      propertyPath: enemigo
+      propertyPath: dibujoEnemigo
       value:
-      objectReference: {fileID: 1223356009}
+      objectReference: {fileID: 2230260153720662252}
+    - target: {fileID: 7407568769976505994, guid: 0dbd2f1289e7be949a69546cbab62781,
+        type: 3}
+      propertyPath: colisionEnemigo
+      value:
+      objectReference: {fileID: 2230260153720662251}
+    - target: {fileID: 7407568769976505994, guid: 0dbd2f1289e7be949a69546cbab62781,
+        type: 3}
+      propertyPath: movimientoEnemigo
+      value:
+      objectReference: {fileID: 1223356010}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -8534,6 +8580,16 @@ PrefabInstance:
     - target: {fileID: 4297395741419936975, guid: f246cc5e054f7ed4ea0da3c18ee2943b,
         type: 3}
       propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5346376377428784016, guid: f246cc5e054f7ed4ea0da3c18ee2943b,
+        type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5734468912308530742, guid: f246cc5e054f7ed4ea0da3c18ee2943b,
+        type: 3}
+      propertyPath: m_Enabled
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6063245341176952099, guid: f246cc5e054f7ed4ea0da3c18ee2943b,
@@ -8586,11 +8642,40 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 7074043162867628960, guid: f246cc5e054f7ed4ea0da3c18ee2943b,
+        type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: f246cc5e054f7ed4ea0da3c18ee2943b, type: 3}
+--- !u!61 &7473225524298914013 stripped
+BoxCollider2D:
+  m_CorrespondingSourceObject: {fileID: 7074043162867628960, guid: f246cc5e054f7ed4ea0da3c18ee2943b,
+    type: 3}
+  m_PrefabInstance: {fileID: 7473225524298914012}
+  m_PrefabAsset: {fileID: 0}
+--- !u!212 &7473225524298914014 stripped
+SpriteRenderer:
+  m_CorrespondingSourceObject: {fileID: 5346376377428784016, guid: f246cc5e054f7ed4ea0da3c18ee2943b,
+    type: 3}
+  m_PrefabInstance: {fileID: 7473225524298914012}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &7473225524298914015 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 5734468912308530742, guid: f246cc5e054f7ed4ea0da3c18ee2943b,
+    type: 3}
+  m_PrefabInstance: {fileID: 7473225524298914012}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6f30a7d11e7ac2541b91d9bd394397a9, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::ControlEnemigo
 --- !u!1001 &8315073304183358764
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -8657,9 +8742,19 @@ PrefabInstance:
     - target: {fileID: 4165737509229308025, guid: 42d74f3da20c353419a20c1d50f3ccad,
         type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 5600282400550568737, guid: 42d74f3da20c353419a20c1d50f3ccad,
+        type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6318748085763918619, guid: 42d74f3da20c353419a20c1d50f3ccad,
+        type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6723540861764352708, guid: 42d74f3da20c353419a20c1d50f3ccad,
         type: 3}
       propertyPath: m_Enabled
       value: 0
@@ -8673,6 +8768,18 @@ PrefabInstance:
       insertIndex: -1
       addedObject: {fileID: 1161547300}
   m_SourcePrefab: {fileID: 100100000, guid: 42d74f3da20c353419a20c1d50f3ccad, type: 3}
+--- !u!70 &8315073304183358765 stripped
+CapsuleCollider2D:
+  m_CorrespondingSourceObject: {fileID: 6723540861764352708, guid: 42d74f3da20c353419a20c1d50f3ccad,
+    type: 3}
+  m_PrefabInstance: {fileID: 8315073304183358764}
+  m_PrefabAsset: {fileID: 0}
+--- !u!212 &8315073304183358766 stripped
+SpriteRenderer:
+  m_CorrespondingSourceObject: {fileID: 6318748085763918619, guid: 42d74f3da20c353419a20c1d50f3ccad,
+    type: 3}
+  m_PrefabInstance: {fileID: 8315073304183358764}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

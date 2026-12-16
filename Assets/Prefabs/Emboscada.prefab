@@ -91,4 +91,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fb15e8e91c274d24aeae156b7c8e3b46, type: 3}
   m_Name:
   m_EditorClassIdentifier: Assembly-CSharp::ZonaEmboscada
-  enemigo: {fileID: 0}
+  movimientoEnemigo: {fileID: 0}
+  dibujoEnemigo: {fileID: 0}
+  colisionEnemigo: {fileID: 0}
