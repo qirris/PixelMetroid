@@ -5,7 +5,7 @@ public class ControlInterruptor : MonoBehaviour
 {
     [SerializeField] private BoxCollider2D bloqueoPuerta;
     [SerializeField] private SpriteRenderer dibujoPuerta;
-    [SerializeField] private Color colorActivado = new Color(0.45f, 1f, 0.65f, 1f);
+    [SerializeField] private Color colorActivado = Color.green;
 
     private bool pulsado;
 
@@ -14,10 +14,10 @@ public class ControlInterruptor : MonoBehaviour
         if (pulsado || !colision.CompareTag("Player") || bloqueoPuerta == null || dibujoPuerta == null)
             return;
 
-        // Al pisar el botón cambia de color y se abre la puerta asociada en el Inspector.
+        // El interruptor quita la barrera y los soportes quedan en su sitio.
         pulsado = true;
         GetComponent<SpriteRenderer>().color = colorActivado;
-        bloqueoPuerta.enabled = false;
-        dibujoPuerta.enabled = false;
+        Destroy(bloqueoPuerta);
+        Destroy(dibujoPuerta);
     }
 }

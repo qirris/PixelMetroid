@@ -28,12 +28,14 @@ public class MovimientoJugador : MonoBehaviour
 
     [Header("Puntuación")]
     [SerializeField] private int puntuacion;
+    private int powerUpsRestantes;
 
 
     [Header("Salud")]
     [SerializeField,Min(1)] private int vidas = 3;
     [SerializeField, Min(0.01f)] private float segundosInvulnerables = 1f;
     private bool vulnerable = true;
+    private float finInvulnerabilidad;
     private Color colorOriginal;
     public int Vidas => vidas;
 
@@ -100,6 +102,7 @@ public class MovimientoJugador : MonoBehaviour
         else
             controlDatosJuego.ReiniciarPartida();
 
+        powerUpsRestantes = GameObject.FindGameObjectsWithTag("PowerUp").Length;
         InicializarHud();
 
         if (spawnPoint != null)
@@ -115,6 +118,9 @@ public class MovimientoJugador : MonoBehaviour
     {
         if (partidaTerminada)
             return;
+
+        if (!vulnerable && Time.time >= finInvulnerabilidad)
+            HacerVulnerable();
 
         // Si falla un salto, pierde una vida y vuelve al SpawnPoint del nivel.
         if (fisica.position.y < limiteCaida && vidas > 0)
@@ -160,7 +166,7 @@ public class MovimientoJugador : MonoBehaviour
         {
             hud.SetVidas(vidas);
             hud.SetTiempo(tiempoLimiteNivel);
-            hud.SetPowerUps(GameObject.FindGameObjectsWithTag("PowerUp").Length);
+            hud.SetPowerUps(powerUpsRestantes);
         }else
             Debug.LogError("Asigna el objeto Canvas con el componente ControlHUD al atributo Canvas del jugador");
     }
@@ -297,7 +303,6 @@ public class MovimientoJugador : MonoBehaviour
         tiempoEmpleado = Mathf.FloorToInt(tiempoReal);
         int segundosRestantes = Mathf.CeilToInt(Mathf.Max(0f, tiempoLimiteNivel - tiempoReal));
         hud.SetTiempo(segundosRestantes);
-        hud.SetPowerUps(GameObject.FindGameObjectsWithTag("PowerUp").Length);
 
         if(tiempoEmpleado >= tiempoLimiteNivel)
         {
@@ -333,8 +338,8 @@ public class MovimientoJugador : MonoBehaviour
     private void PerderVida()
     {
         // Caer al vacío resta una vida incluso durante la invulnerabilidad de un golpe anterior.
-        CancelInvoke(nameof(HacerVulnerable));
         vulnerable = false;
+        finInvulnerabilidad = Time.time + segundosInvulnerables;
         vidas--;
         
         hud.SetVidas(vidas);
@@ -355,16 +360,22 @@ public class MovimientoJugador : MonoBehaviour
             return;
         }
 
-        Invoke(nameof(HacerVulnerable), segundosInvulnerables);//llama al metodo + tiempo
     }
 
 
-    public void IncrementarPuntos(int cantidad)
+    public void RecogerPowerUp(int cantidad)
     {
-        if (cantidad <= 0) return;
+        if (partidaTerminada || powerUpsRestantes <= 0)
+            return;
 
-        puntuacion += cantidad;
-        hud.SetPowerUps(GameObject.FindGameObjectsWithTag("PowerUp").Length);
+        if (cantidad > 0)
+            puntuacion += cantidad;
+
+        // El HUD usa el contador de la partida al recoger cada objeto.
+        powerUpsRestantes--;
+        hud.SetPowerUps(powerUpsRestantes);
+        if (powerUpsRestantes == 0)
+            Victoria();
     }
 
     private void HacerVulnerable()

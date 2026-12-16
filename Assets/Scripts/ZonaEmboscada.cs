@@ -3,22 +3,18 @@ using UnityEngine;
 [RequireComponent(typeof(BoxCollider2D))]
 public class ZonaEmboscada : MonoBehaviour
 {
-    [SerializeField] private ControlEnemigo movimientoEnemigo;
-    [SerializeField] private SpriteRenderer dibujoEnemigo;
-    [SerializeField] private Collider2D colisionEnemigo;
+    [SerializeField] private GameObject prefabEnemigo;
+    [SerializeField] private Transform puntoAparicion;
+    private bool activada;
 
     private void OnTriggerEnter2D(Collider2D colision)
     {
-        if (!colision.CompareTag("Player"))
+        if (activada || !colision.CompareTag("Player") || prefabEnemigo == null || puntoAparicion == null)
             return;
 
-        if (movimientoEnemigo == null || dibujoEnemigo == null || colisionEnemigo == null)
-            return;
-
-        // Estos componentes empiezan desmarcados en el Inspector.
-        dibujoEnemigo.enabled = true;
-        colisionEnemigo.enabled = true;
-        movimientoEnemigo.enabled = true;
-        GetComponent<BoxCollider2D>().enabled = false;
+        // Al pasar el jugador aparece una copia del enemigo en el punto marcado.
+        activada = true;
+        Instantiate(prefabEnemigo, puntoAparicion.position, puntoAparicion.rotation);
+        Destroy(gameObject);
     }
 }

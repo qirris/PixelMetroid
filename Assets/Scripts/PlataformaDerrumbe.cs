@@ -1,50 +1,47 @@
 using UnityEngine;
 
-[RequireComponent(typeof(BoxCollider2D), typeof(SpriteRenderer))]
+[RequireComponent(typeof(Rigidbody2D))]
 public class PlataformaDerrumbe : MonoBehaviour
 {
+    [SerializeField] private GameObject superficie;
+    [SerializeField] private GameObject prefabSuperficie;
     [SerializeField, Min(0.1f)] private float tiempoAviso = 0.75f;
     [SerializeField, Min(0.1f)] private float tiempoRegenerar = 3f;
-    [SerializeField] private Color colorAviso = new Color(1f, 0.35f, 0.3f, 1f);
+    [SerializeField] private float alturaParaPisar = 1.58f;
+    [SerializeField] private Color colorAviso = Color.red;
 
-    private BoxCollider2D suelo;
-    private SpriteRenderer dibujo;
-    private Color colorOriginal;
     private bool pisada;
-
-    private void Awake()
-    {
-        suelo = GetComponent<BoxCollider2D>();
-        dibujo = GetComponent<SpriteRenderer>();
-        colorOriginal = dibujo.color;
-    }
+    private float horaCambio;
 
     private void OnCollisionEnter2D(Collision2D colision)
     {
-        if (pisada || !colision.gameObject.CompareTag("Player"))
+        if (pisada || superficie == null || !colision.gameObject.CompareTag("Player"))
             return;
 
-        // Se activa al pisarla desde arriba. Un golpe por debajo no la rompe.
-        if (colision.collider.bounds.min.y < suelo.bounds.max.y - 0.2f)
+        // La plataforma avisa solo cuando el jugador está encima.
+        if (colision.transform.position.y < transform.position.y + alturaParaPisar)
             return;
 
+        superficie.GetComponent<SpriteRenderer>().color = colorAviso;
         pisada = true;
-        dibujo.color = colorAviso;
-        Invoke(nameof(Derrumbar), tiempoAviso);
+        horaCambio = Time.time + tiempoAviso;
     }
 
-    private void Derrumbar()
+    private void Update()
     {
-        suelo.enabled = false;
-        dibujo.enabled = false;
-        Invoke(nameof(Regenerar), tiempoRegenerar);
-    }
+        if (!pisada || Time.time < horaCambio)
+            return;
 
-    private void Regenerar()
-    {
-        dibujo.color = colorOriginal;
-        dibujo.enabled = true;
-        suelo.enabled = true;
-        pisada = false;
+        if (superficie != null)
+        {
+            Destroy(superficie);
+            superficie = null;
+            horaCambio = Time.time + tiempoRegenerar;
+        }
+        else
+        {
+            superficie = Instantiate(prefabSuperficie, transform);
+            pisada = false;
+        }
     }
 }
